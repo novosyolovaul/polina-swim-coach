@@ -1,0 +1,4 @@
+User-agent: *
+Disallow:
+
+Sitemap: https://novosyolovaul.github.io/polina-swim-coach/sitemap.xml

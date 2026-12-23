@@ -452,7 +452,7 @@ a {
 }
 
 .price-line strong {
-  font-size: clamp(1.55rem, 1.33rem + .9vw, 2.1rem);
+  font-size: calc(1.2 * clamp(1.55rem, 1.33rem + .9vw, 2.1rem));
   font-weight: 600;
   line-height: 1.12;
   letter-spacing: -.03em;
@@ -474,6 +474,7 @@ a {
 }
 
 .pools a span {
+  font-size: max(.9375rem, .9em);
   text-decoration: underline 1px;
   transition: color var(--motion-fast) var(--motion-easing);
 }
@@ -488,6 +489,13 @@ a {
 
 .pools strong {
   font-weight: 600;
+}
+
+.pools small {
+  color: var(--color-secondary);
+  font-size: .875rem;
+  font-weight: 500;
+  white-space: nowrap;
 }
 
 .kit {
@@ -591,10 +599,23 @@ a {
   color: var(--color-muted);
 }
 
-.phone {
-  white-space: nowrap;
-  font-size: clamp(1rem, .9rem + .55vw, 1.25rem);
-  font-variant-numeric: tabular-nums;
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .65rem;
+}
+
+.button-secondary {
+  border: 1px solid var(--color-muted);
+  background: transparent;
+}
+
+.button-secondary:hover {
+  background: rgb(255 255 255 / .1);
+}
+
+.button-secondary:active {
+  background: rgb(255 255 255 / .16);
 }
 
 .contacts .button:focus-visible {
@@ -861,7 +882,7 @@ a {
   }
 
   .price-line strong {
-    font-size: clamp(1.9rem, 1.63rem + 1.1vw, 2.6rem);
+    font-size: calc(1.2 * clamp(1.9rem, 1.63rem + 1.1vw, 2.6rem));
   }
 
   .kit summary {
@@ -877,11 +898,10 @@ a {
     padding-block: var(--mobile-section-space) 1.85rem;
   }
 
-  .phone {
+  .contact-actions .button {
     width: 100%;
-    min-height: 3.75rem;
+    min-height: 3.5rem;
     padding-inline: 1.15rem;
-    font-size: clamp(1.12rem, 4.65vw, 1.25rem);
   }
 }
 
@@ -894,16 +914,16 @@ a {
     line-height: .96;
   }
 
+  .hero-first-name {
+    row-gap: clamp(.25rem, .5vw, .5rem);
+  }
+
   .hero-first-name .role {
     inline-size: 0;
     min-inline-size: 100%;
     font-size: clamp(.8rem, .126em, 1.06rem);
     line-height: 1.06;
     text-wrap: balance;
-  }
-
-  .hero-first-name {
-    row-gap: clamp(.25rem, .5vw, .5rem);
   }
 
   .hero-given-name {
@@ -934,8 +954,8 @@ a {
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
   }
 
-  .contacts .phone {
-    justify-self: end;
+  .contact-actions {
+    justify-content: end;
   }
 }
 
@@ -1050,7 +1070,7 @@ a {
   }
 
   .price-line strong {
-    font-size: clamp(1.95rem, 1.52rem + 1vw, 2.4rem);
+    font-size: calc(1.2 * clamp(1.95rem, 1.52rem + 1vw, 2.4rem));
   }
 
   .kit {
@@ -1061,8 +1081,8 @@ a {
     align-items: center;
   }
 
-  .contacts .phone {
-    justify-self: start;
+  .contact-actions {
+    justify-content: start;
   }
 }
 
