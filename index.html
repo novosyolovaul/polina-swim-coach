@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Персональный тренер по плаванию. От первого знакомства с водой до подготовки к спортивным стартам. Для детей от 3 лет и взрослых.">
+  <title>Полина Ретюнская · Персональный тренер по плаванию</title>
+  <link rel="icon" href="./assets/documentary/icon.png" type="image/png">
+  <link rel="preload" href="./assets/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./interactions.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">К содержанию</a>
+  <div class="sticky-header">
+    <header class="site-header frame">
+      <a class="brand" href="#top">Полина Ретюнская</a>
+      <button class="menu-toggle" type="button" aria-label="Меню" aria-controls="site-nav" aria-expanded="false">
+        <span class="menu-icon" aria-hidden="true"></span>
+      </button>
+      <nav id="site-nav" aria-label="Разделы страницы">
+        <div class="site-nav-links">
+          <a href="#about">Обо мне</a>
+          <a href="#directions">Тренировки</a>
+          <a href="#details">Стоимость</a>
+        </div>
+      </nav>
+      <a class="header-book" href="#contacts">Записаться <span class="arrow" aria-hidden="true">↘</span></a>
+    </header>
+  </div>
+  <script>
+    {
+      const menuButton = document.querySelector(".menu-toggle");
+      const header = menuButton.closest(".site-header");
+      const navigation = document.getElementById("site-nav");
+      const mobileMenu = window.matchMedia("(width < 42rem)");
+      const isMenuOpen = () => menuButton.getAttribute("aria-expanded") === "true";
+
+      function setMenuOpen(open) {
+        menuButton.setAttribute("aria-expanded", String(open));
+        navigation.inert = mobileMenu.matches && !open;
+      }
+
+      menuButton.addEventListener("click", () => setMenuOpen(!isMenuOpen()));
+
+      header.addEventListener("click", (event) => {
+        if (event.target.closest("a")) setMenuOpen(false);
+      });
+
+      header.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && isMenuOpen()) {
+          event.preventDefault();
+          setMenuOpen(false);
+          menuButton.focus();
+        }
+      });
+
+      mobileMenu.addEventListener("change", () => setMenuOpen(false));
+      setMenuOpen(false);
+      header.setAttribute("data-menu-ready", "");
+    }
+  </script>
+
+  <div class="page-scroll">
+    <main id="main" tabindex="-1">
+      <header class="hero frame" id="top" tabindex="-1">
+        <div class="hero-copy">
+          <h1 aria-labelledby="hero-given-name hero-surname" aria-describedby="hero-role">
+            <span class="hero-first-name">
+              <span class="role" id="hero-role">Персональный тренер по плаванию</span>
+              <span class="hero-given-name" id="hero-given-name">Полина</span>
+            </span>
+            <span id="hero-surname">Ретюнская</span>
+          </h1>
+        </div>
+        <picture class="hero-portrait">
+          <source media="(min-width: 36rem)"
+            srcset="./assets/documentary/cover-760.webp 760w, ./assets/documentary/cover-960.webp 960w"
+            sizes="(min-width: 98rem) 960px, (min-width: 58rem) 63vw, 88vw" width="960" height="570">
+          <img class="photo" src="./assets/documentary/polina-760.webp"
+            srcset="./assets/documentary/polina-520.webp 520w, ./assets/documentary/polina-760.webp 760w, ./assets/documentary/polina-960.webp 960w"
+            sizes="calc(100vw - max(2.5rem, 9vw))"
+            width="960" height="1120" alt="Полина Ретюнская улыбается у бортика бассейна"
+            fetchpriority="high">
+        </picture>
+        <div class="hero-actions">
+          <div>
+            <p class="hero-credential">Мастер спорта.<br class="cover-break"> Чемпионка&nbsp;России.</p>
+            <p class="hero-summary">От первого знакомства с&nbsp;водой до подготовки к&nbsp;спортивным стартам.</p>
+            <p class="hero-audience">Для детей от&nbsp;3 лет и&nbsp;взрослых.</p>
+          </div>
+          <a class="button" href="#contacts">Записаться на тренировку <span class="arrow" aria-hidden="true">↘</span></a>
+        </div>
+      </header>
+
+      <section class="directions" id="directions" tabindex="-1">
+        <div class="directions-inner frame">
+          <h2>Направления</h2>
+          <ul class="direction-list" role="list">
+            <li>
+              <h3>Детское плавание</h3>
+              <p>Знакомлю с водой, обучаю плаванию через игру и помогаю ребёнку чувствовать себя уверенно.</p>
+            </li>
+            <li>
+              <h3>Плавание для взрослых</h3>
+              <p>Обучаю с нуля, помогаю преодолеть страх воды и освоить правильную технику плавания.</p>
+            </li>
+            <li>
+              <h3>Совершенствование техники</h3>
+              <p>Работаю над техникой, эффективностью движений и улучшением спортивных результатов.</p>
+            </li>
+            <li>
+              <h3>Открытая вода и триатлон</h3>
+              <p>Готовлю к заплывам на открытой воде и плавательному этапу триатлона.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <div class="story">
+        <section class="story-section profile frame" id="about" tabindex="-1">
+          <div class="profile-copy">
+            <h2>Обо мне</h2>
+            <p class="profile-voice">В&nbsp;плавании с&nbsp;трёх&nbsp;лет.</p>
+            <div class="profile-bio">
+              <p>Плавание стало неотъемлемой частью моей жизни, а со временем — и моей профессией.</p>
+              <p>Я мастер спорта, чемпионка России и выпускница НГУ им. П.&nbsp;Ф.&nbsp;Лесгафта. Более&nbsp;восьми&nbsp;лет работаю тренером.</p>
+              <p>Моя цель — не просто научить плавать, а помочь полюбить воду и получать удовольствие от движения.</p>
+            </div>
+          </div>
+          <img class="photo story-photo profile-photo" src="./assets/documentary/polina-profile-420.webp"
+            srcset="./assets/documentary/polina-profile-420.webp 420w, ./assets/documentary/polina-profile-810.webp 810w"
+            sizes="(min-width: 98rem) 570px, (min-width: 42rem) 37vw, (min-width: 33rem) 480px, 91vw"
+            width="810" height="1080" alt="Портрет Полины Ретюнской"
+            loading="lazy" decoding="async">
+        </section>
+
+        <section class="story-section approach frame">
+          <div class="approach-copy">
+            <h2>У каждого свой путь в&nbsp;плавании.</h2>
+            <p class="lead">Я выстраиваю тренировки с учётом ваших целей, уровня подготовки и индивидуальных особенностей.</p>
+            <p>В работе с детьми для меня особенно важно выстроить доверительные отношения, заинтересовать ребёнка и помочь ему осваивать новые навыки через игру.</p>
+            <p>На занятиях создаю атмосферу, в которой комфортно учиться, задавать вопросы и двигаться вперёд в своём темпе.</p>
+          </div>
+          <img class="photo story-photo" src="./assets/documentary/child-in-water-440.webp"
+            srcset="./assets/documentary/child-in-water-440.webp 440w, ./assets/documentary/child-in-water-828.webp 828w"
+            sizes="(min-width: 98rem) 570px, (min-width: 42rem) 37vw, (min-width: 33rem) 480px, 91vw"
+            width="828" height="1022" alt="Полина помогает ребёнку отработать движение в воде"
+            loading="lazy" decoding="async">
+        </section>
+      </div>
+
+      <section class="details" id="details" tabindex="-1">
+        <div class="details-inner frame">
+          <h2>Стоимость и бассейны</h2>
+          <div class="details-body">
+            <div class="price">
+              <h3>Персональная тренировка</h3>
+              <p class="price-line"><strong>3&nbsp;500&nbsp;₽</strong> <span>/&nbsp;60 минут</span></p>
+              <p>Посещение бассейна включено в стоимость.</p>
+            </div>
+            <div class="pools">
+              <h3>Где тренируемся</h3>
+              <ul role="list">
+                <li>
+                  <a href="https://yandex.com/maps/org/krestovskiy/8537958887/">
+                    <strong>Открытый бассейн · 25 м</strong><span>Северная дорога, 12Б</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://yandex.com/maps/org/aquastudio_more/24542163555/">
+                    <strong>Закрытый бассейн · 25 м</strong><span>Чистяковская улица, 2</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <details class="kit">
+            <summary>Что взять на тренировку <span class="kit-toggle" aria-hidden="true"></span></summary>
+            <div class="kit-content">
+              <ul>
+                <li>Купальник или плавки</li>
+                <li>Плавательная шапочка</li>
+                <li>Очки для плавания</li>
+                <li>Шлёпанцы</li>
+                <li>Полотенце</li>
+                <li>Принадлежности для душа</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer class="contacts" id="contacts" tabindex="-1">
+      <div class="frame contacts-inner">
+        <div>
+          <h2>До встречи у&nbsp;воды!</h2>
+          <p>Свяжитесь со мной, чтобы выбрать бассейн, обсудить ваши цели и подобрать удобное время для тренировки.</p>
+        </div>
+        <a class="button phone" href="tel:+79817863018">+7&nbsp;981&nbsp;786-30-18 <span class="arrow" aria-hidden="true">↗</span></a>
+      </div>
+      <div class="frame footer-end">Полина Ретюнская</div>
+    </footer>
+  </div>
+</body>
+</html>
